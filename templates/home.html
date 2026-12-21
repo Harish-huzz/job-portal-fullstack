@@ -1,0 +1,76 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>PlacementHub | Find Your Career</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+
+  <body>
+    <h1>placementhub</h1>
+    <!-- Navigation Bar -->
+    <header>
+      <nav class="navbar">
+        <h2 class="logo">PlacementHub</h2>
+
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="#jobs">Find Jobs</a>
+          <a href="#about">About</a>
+          <a href="/admin/">Admin</a>
+        </div>
+
+        <div class="nav-buttons">
+          <a href="#" class="login-btn">Login</a>
+          <a href="#" class="register-btn">Register</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Build Your Future With PlacementHub</h1>
+
+      <p>
+        Discover opportunities, connect with companies, and take the next step
+        in your career.
+      </p>
+
+      <div class="search-box">
+        <input type="text" placeholder="Search job title or skills" />
+        <button type="button">Search Jobs</button>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="about">
+      <h2>Why Choose PlacementHub?</h2>
+
+      <div class="feature-container">
+        <div class="feature-card">
+          <h3>Find Jobs</h3>
+          <p>Explore job opportunities that match your skills.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Easy Applications</h3>
+          <p>Apply for jobs through one convenient platform.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Track Applications</h3>
+          <p>Keep track of your job application progress.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 PlacementHub. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
