@@ -28,11 +28,14 @@ function EmployerDashboard({ token, onBack }) {
   // FETCH MY JOBS
   const fetchMyJobs = async () => {
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/my-jobs/", {
-        headers: {
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/my-jobs/`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
 
       const data = await response.json();
 
@@ -52,7 +55,7 @@ function EmployerDashboard({ token, onBack }) {
   const fetchApplications = async () => {
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/applications/employer-applications/",
+        `${import.meta.env.VITE_API_URL}/api/applications/employer-applications/`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -98,8 +101,8 @@ function EmployerDashboard({ token, onBack }) {
     const isEditing = editingJobId !== null;
 
     const url = isEditing
-      ? `http://127.0.0.1:8000/api/manage/${editingJobId}/`
-      : "http://127.0.0.1:8000/api/";
+      ? `${import.meta.env.VITE_API_URL}/api/manage/${editingJobId}/`
+      : `${import.meta.env.VITE_API_URL}/api/`;
 
     try {
       const response = await fetch(url, {
@@ -114,7 +117,7 @@ function EmployerDashboard({ token, onBack }) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(JSON.stringify(data));
+        throw new Error(JSON.stringify(data) || "Unable to save job.");
       }
 
       setSuccess(
@@ -164,7 +167,7 @@ function EmployerDashboard({ token, onBack }) {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/api/manage/${jobId}/`,
+        `${import.meta.env.VITE_API_URL}/api/manage/${jobId}/`,
         {
           method: "DELETE",
           headers: {
@@ -201,7 +204,7 @@ function EmployerDashboard({ token, onBack }) {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/api/applications/update-status/${applicationId}/`,
+        `${import.meta.env.VITE_API_URL}/api/applications/update-status/${applicationId}/`,
         {
           method: "PATCH",
           headers: {
@@ -450,7 +453,7 @@ function EmployerDashboard({ token, onBack }) {
                         href={
                           application.resume.startsWith("http")
                             ? application.resume
-                            : `http://127.0.0.1:8000${application.resume}`
+                            : `${import.meta.env.VITE_API_URL}${application.resume}`
                         }
                         target="_blank"
                         rel="noopener noreferrer"

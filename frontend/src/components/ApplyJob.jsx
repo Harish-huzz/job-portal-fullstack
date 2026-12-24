@@ -49,7 +49,7 @@ function ApplyJob({ job, token, onBack }) {
       }
 
       const response = await fetch(
-        "http://127.0.0.1:8000/api/applications/apply/",
+        `${import.meta.env.VITE_API_URL}/api/applications/apply/`,
         {
           method: "POST",
           headers: {

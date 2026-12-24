@@ -6,7 +6,7 @@ function MyApplications({ token, jobs, onBack }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/applications/my-applications/", {
+    fetch(`${import.meta.env.VITE_API_URL}/api/applications/my-applications/`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

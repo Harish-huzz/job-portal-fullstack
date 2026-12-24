@@ -13,12 +13,15 @@ function App() {
   const [error, setError] = useState("");
 
   const [authPage, setAuthPage] = useState("home");
-  const [tokens, setTokens] = useState(null);
+  const [tokens, setTokens] = useState(() => {
+    const savedTokens = localStorage.getItem("tokens");
+    return savedTokens ? JSON.parse(savedTokens) : null;
+  });
   const [applyingJob, setApplyingJob] = useState(false);
   const [showMyApplications, setShowMyApplications] = useState(false);
   const [showEmployerDashboard, setShowEmployerDashboard] = useState(false);
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/")
+    fetch(`${import.meta.env.VITE_API_URL}/api/`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch jobs");
@@ -42,16 +45,23 @@ function App() {
   );
 
   const handleLogin = (data) => {
-    setTokens({
+    const userTokens = {
       access: data.access,
       refresh: data.refresh,
-    });
+    };
+
+    localStorage.setItem("tokens", JSON.stringify(userTokens));
+    setTokens(userTokens);
     setAuthPage("home");
   };
 
   const handleLogout = () => {
+    localStorage.removeItem("tokens");
     setTokens(null);
     setSelectedJob(null);
+    setApplyingJob(false);
+    setShowMyApplications(false);
+    setShowEmployerDashboard(false);
     setAuthPage("home");
   };
 
