@@ -117,6 +117,7 @@ REST_FRAMEWORK = {
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
+    "https://job-portal-frontend-udr4.onrender.com",
 ]
 
 MEDIA_URL = '/media/'
